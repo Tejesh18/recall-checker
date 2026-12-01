@@ -1,10 +1,23 @@
 # Recall Checker
 
-Drop in your Amazon order history and find out if anything you bought was recalled.
+Drop in your Amazon order history and find out if anything you bought was recalled. It runs entirely in your browser: your orders never leave your computer.
 
-**Try it: [tejesh18.github.io/recall-checker](https://tejesh18.github.io/recall-checker/)** (there's a sample order history if you don't want to use yours)
+[![Live demo](https://img.shields.io/badge/live_demo-try_the_sample-2ea44f?style=flat-square)](https://tejesh18.github.io/recall-checker/)
+[![Tests](https://github.com/Tejesh18/recall-checker/actions/workflows/tests.yml/badge.svg)](https://github.com/Tejesh18/recall-checker/actions/workflows/tests.yml)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![GitHub Actions](https://img.shields.io/badge/daily_rebuild-GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
 
-<img src="docs/screenshot.png" width="560" alt="Results for the sample order history">
+[![Running the sample order history: 4 of 16 items were recalled](docs/demo.gif)](https://tejesh18.github.io/recall-checker/)
+
+**Try it: [tejesh18.github.io/recall-checker](https://tejesh18.github.io/recall-checker/)**. No sign-up: click "Try a sample order history" to see it work without your own data.
+
+| Matcher (350 hand-labeled listing/recall pairs) | Precision | Recall | False alarms on 2,000 random listings |
+|---|---|---|---|
+| Brand + any shared word (first version) | 0.18 | 0.98 | 373 |
+| Rules: brand position, word rarity, accessories | 0.87 | 0.75 | 0 |
+| **Rules + logistic regression, cutoff 0.9 (shipped)** | **1.00** | **0.64** | **0** |
 
 ## Why
 
