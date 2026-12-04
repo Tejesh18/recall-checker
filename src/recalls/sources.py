@@ -96,6 +96,10 @@ def cpsc(year: int) -> list[Recall]:
     rows = _get(CPSC_URL, {"format": "json", "RecallDateStart": f"{year}-01-01", "RecallDateEnd": f"{year}-12-31"}, cache)
     out = []
     for r in rows:
+        # CPSC occasionally publishes a half-filled record (no date yet); skip it until it's complete
+        when = (r.get("RecallDate") or r.get("LastPublishDate") or "")[:10]
+        if not (r.get("RecallNumber") and when and r.get("Title")):
+            continue
         upcs = [u["UPC"] for u in r.get("ProductUPCs") or [] if u.get("UPC")]
         products = [
             Product(_clean(p.get("Name")), _clean(p.get("Model")), upcs) for p in r.get("Products") or [] if p.get("Name")
@@ -105,13 +109,13 @@ def cpsc(year: int) -> list[Recall]:
         out.append(Recall(
             id=f"cpsc-{r['RecallNumber']}",
             source="cpsc",
-            date=r["RecallDate"][:10],
+            date=when,
             title=_clean(r["Title"]),
             products=products,
             brands=brands,
             hazard="; ".join(_clean(h["Name"]) for h in r.get("Hazards") or []),
             remedy="; ".join(_clean(x["Name"]) for x in r.get("Remedies") or []),
-            url=r["URL"],
+            url=r.get("URL") or "",
             sold_at=[_clean(x["Name"]) for x in r.get("Retailers") or [] if x.get("Name")],
             units=_clean((r.get("Products") or [{}])[0].get("NumberOfUnits")),
             image=((r.get("Images") or [{}])[0] or {}).get("URL", ""),
